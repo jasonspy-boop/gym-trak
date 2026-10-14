@@ -182,6 +182,8 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--bg
 .set-input.suggested{background:#FBFAF7}
 .set-input:focus{border-color:var(--accent);outline:none}
 .set-input.logged{background:#EEF5E6;border-color:var(--legs)}
+.set-input.editing{background:#FBF6E9;border-color:var(--gold);border-width:2px}
+.set-log-btn.editing-btn{background:var(--gold)}
 .set-log-btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:8px;font-size:18.7px;font-weight:600;cursor:pointer;width:100%}
 .set-log-btn.done{background:var(--legs)}
 
@@ -244,7 +246,7 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--bg
 <!-- HOME SCREEN -->
 <div id="screen-home" class="screen active">
   <div class="home-hero" id="home-hero">
-    <div class="version-tag" id="version-tag">v2.8</div>
+    <div class="version-tag" id="version-tag">v3.1</div>
     <div class="home-logo">Gym Tracker</div>
     <div class="home-tagline">Push · Pull · Legs · Hypertrophy</div>
   </div>
@@ -490,7 +492,7 @@ var SESSIONS = {
     exercises: [
       { id:'bench', name:'Smith bench press', target:'105 lbs \u00d7 3\u00d78', last:'100 lbs \u00d7 8,10,8', cue:'5\u201310\u00b0 incline \u00b7 retract scapula \u00b7 elbows 45\u201360\u00b0 \u00b7 drive bar \u00b7 rest 2\u20133 min', targetKg:'25 kg ea (67 kg) \u00d7 4\u00d78', lastKg:'22.5 kg ea \u00d7 4\u00d78 (7,8 hard)', tW:105, tR:8, tWkg:25, tRkg:8, restSec:150 },
       { id:'incline', name:'Incline DB press', target:'30 lbs ea \u00d7 3\u00d712', last:'30 lbs \u00d7 10,10,12 (last shaky)', cue:'30\u201345\u00b0 \u00b7 3-sec eccentric \u00b7 elbows slightly flared \u00b7 neutral wrist', targetKg:'21.5 kg ea \u00d7 3\u00d710', lastKg:'20.5 kg ea \u00d7 3\u00d710', tW:30, tR:12, tWkg:21.5, tRkg:10, restSec:90 },
-      { id:'chestpress', name:'Palladium chest press', nameKg:'Smith machine chest press', target:'95 lbs \u00d7 3\u00d710', last:'90 lbs \u00d7 3\u00d710', cue:'Seat 4\u20135 \u00b7 full range \u00b7 squeeze at top \u00b7 controlled return', targetKg:'Smith press \u2014 est. baseline', lastKg:'\u2014', tW:95, tR:10, tWkg:null, tRkg:null, restSec:120 },
+      { id:'chestpress', name:'Palladium chest press', nameKg:'Smith incline chest press', target:'95 lbs \u00d7 3\u00d710', last:'90 lbs \u00d7 3\u00d710', cue:'Seat 4\u20135 \u00b7 full range \u00b7 squeeze at top \u00b7 controlled return', cueKg:'Flat or slight incline \u00b7 full range \u00b7 squeeze at top \u00b7 controlled return', targetKg:'Smith press \u2014 est. baseline', lastKg:'\u2014', tW:95, tR:10, tWkg:null, tRkg:null, restSec:120 },
       { id:'fly', name:'Cable pec fly', target:'18 lbs \u00d7 3\u00d710', last:'14\u00d712, 14\u00d712, 18\u00d712 (hard)', cue:'Mid cable \u00b7 slight bend in elbows \u00b7 squeeze at centre \u00b7 slow arc \u00b7 stop if shoulder >2/10', targetKg:'3 plates \u00d7 3\u00d712', lastKg:'3 plates \u00d7 3\u00d710 (hard 7\u201310)', tW:18, tR:10, tWkg:3, tRkg:12, restSec:75 },
       { id:'ohp', name:'Overhead press', target:'Bar + 25 lbs ea \u00d7 3\u00d710', last:'bar+20\u00d710, bar+25\u00d710\u00d72', cue:'Brace core \u00b7 bar path straight up \u00b7 lock out at top \u00b7 monitor shoulder', targetKg:'Bar + 2.5 kg ea (25 kg) \u00d7 3\u00d78', lastKg:'25 kg \u00d7 3\u00d78 (3.75 ea too heavy)', tW:25, tR:10, tWkg:25, tRkg:8, restSec:150 },
       { id:'lateral', name:'Cable lateral raise', target:'12 lbs \u00d7 3\u00d712', last:'12 lbs \u00d7 3\u00d710', cue:'Slight forward lean \u00b7 elbow leads \u00b7 don\'t shrug \u00b7 stop if shoulder pain', targetKg:'7.5 kg \u00d7 3\u00d712', lastKg:'7.5 kg \u00d7 3\u00d710 (10 kg too hard)', tW:12, tR:12, tWkg:7.5, tRkg:12, restSec:60 },
@@ -534,11 +536,11 @@ var SESSIONS = {
     exercises: [
       { id:'squat', name:'Smith machine squat', target:'120 lbs \u00d7 3\u00d78', last:'Skipped \u2014 rack busy', cue:'Face stack side \u00b7 high bar \u00b7 360\u00b0 brace \u00b7 knees track toes \u00b7 parallel depth \u00b7 rest 2\u20133 min', targetKg:'69.5 kg \u00d7 4\u00d78', lastKg:'67 kg \u00d7 4\u00d78', tW:120, tR:8, tWkg:69.5, tRkg:8, restSec:180 },
       { id:'rdl', name:'Romanian deadlift', target:'145 lbs \u00d7 3\u00d78', last:'Skipped \u2014 rack busy', cue:'Face AWAY from stack \u00b7 hip hinge \u00b7 soft knee \u00b7 bar close to legs \u00b7 2-sec eccentric', targetKg:'85 kg \u00d7 4\u00d78', lastKg:'80 kg \u00d7 3\u00d78', tW:145, tR:8, tWkg:85, tRkg:8, restSec:150 },
-      { id:'legpress', name:'Leg press (plate loaded)', target:'70 lbs ea \u00d7 3\u00d710', last:'45ea\u00d710, 65ea\u00d710, 65ea\u00d76', cue:'Sled \u2248 90 lbs \u00b7 feet shoulder-width mid-platform \u00b7 full depth \u00b7 don\'t lock out at top', targetKg:'Spanish squat \u2014 Strongway low cable', lastKg:'\u2014', tW:70, tR:10, tWkg:null, tRkg:null, restSec:120 },
-      { id:'legext', name:'Leg extension', target:'125 lbs \u00d7 3\u00d712', last:'110\u00d710, 115\u00d710, 120\u00d710, 120\u00d78', cue:'Seat 2\u20133 \u00b7 full extension at top \u00b7 2-sec eccentric \u00b7 don\'t slam down', targetKg:'50 kg \u00d7 4\u00d712', lastKg:'50 kg \u00d7 4\u00d710', tW:125, tR:12, tWkg:50, tRkg:12, restSec:90 },
-      { id:'legcurl', name:'Seated leg curl', target:'105 lbs \u00d7 3\u00d712', last:'90\u00d712, 95\u00d712, 100\u00d712', cue:'Seat 2\u20133 \u00b7 full range \u00b7 curl heel to glute \u00b7 2-sec eccentric', targetKg:'31.25 kg \u00d7 3\u00d78', lastKg:'30 kg \u00d7 3\u00d78', tW:105, tR:12, tWkg:31.25, tRkg:8, restSec:90 },
+      { id:'legpress', name:'Leg press (plate loaded)', nameKg:'Spanish squat (quad substitute)', target:'70 lbs ea \u00d7 3\u00d710', last:'45ea\u00d710, 65ea\u00d710, 65ea\u00d76', cue:'Sled \u2248 90 lbs \u00b7 feet shoulder-width mid-platform \u00b7 full depth \u00b7 don\'t lock out at top', targetKg:'Bodyweight \u00d7 3\u00d712, hold cable taut for balance', lastKg:'\u2014', cueKg:'No leg press at Mandalay. Hold Strongway low cable lightly for balance, squat keeping shins vertical, shins stay upright throughout \u2014 isolates quads similarly to leg press.', tW:70, tR:10, tWkg:null, tRkg:null, restSec:120 },
+      { id:'legext', name:'Leg extension', target:'125 lbs \u00d7 3\u00d712', last:'110\u00d710, 115\u00d710, 120\u00d710, 120\u00d78', cue:'Seat 2\u20133 \u00b7 full extension at top \u00b7 2-sec eccentric \u00b7 don\'t slam down', cueKg:'Full extension at top \u00b7 2-sec eccentric \u00b7 don\'t slam down', targetKg:'50 kg \u00d7 4\u00d712', lastKg:'50 kg \u00d7 4\u00d710', tW:125, tR:12, tWkg:50, tRkg:12, restSec:90 },
+      { id:'legcurl', name:'Seated leg curl', target:'105 lbs \u00d7 3\u00d712', last:'90\u00d712, 95\u00d712, 100\u00d712', cue:'Seat 2\u20133 \u00b7 full range \u00b7 curl heel to glute \u00b7 2-sec eccentric', cueKg:'Full range \u00b7 curl heel to glute \u00b7 2-sec eccentric', targetKg:'31.25 kg \u00d7 3\u00d78', lastKg:'30 kg \u00d7 3\u00d78', tW:105, tR:12, tWkg:31.25, tRkg:8, restSec:90 },
       { id:'bulg', name:'Bulgarian split squat', target:'30 lbs ea \u00d7 3\u00d710', last:'25 lbs ea \u00d7 3\u00d710', cue:'Rear foot on bench \u00b7 shin vertical at bottom \u00b7 drop straight down \u00b7 drive through heel', targetKg:'18 kg ea \u00d7 3\u00d710', lastKg:'17 kg ea \u00d7 3\u00d710', tW:30, tR:10, tWkg:18, tRkg:10, restSec:90 },
-      { id:'kickback', name:'Cable glute kickback', target:'22 lbs \u00d7 3\u00d715 ea', last:'Skipped \u2014 no ankle cuff', cue:'FT-900 stack: 6/10/14/18/22/26/30/34/38/42/46/50 \u00b7 hinge slightly \u00b7 kick back and up \u00b7 squeeze glute', targetKg:'3 plates \u00d7 3\u00d715 ea', lastKg:'3 plates \u00d7 3\u00d712', tW:22, tR:15, tWkg:3, tRkg:15, restSec:60 },
+      { id:'kickback', name:'Cable glute kickback', target:'22 lbs \u00d7 3\u00d715 ea', last:'Skipped \u2014 no ankle cuff', cue:'FT-900 stack: 6/10/14/18/22/26/30/34/38/42/46/50 \u00b7 hinge slightly \u00b7 kick back and up \u00b7 squeeze glute', cueKg:'Hinge slightly \u00b7 kick back and up \u00b7 squeeze glute \u00b7 Strongway low cable + ankle cuff', targetKg:'3 plates \u00d7 3\u00d715 ea', lastKg:'3 plates \u00d7 3\u00d712', tW:22, tR:15, tWkg:3, tRkg:15, restSec:60 },
       { id:'crunch', name:'Ab crunch', target:'150 lbs \u00d7 3\u00d715', last:'140\u00d712, 145\u00d712, 145\u00d722', cue:'Round spine fully \u00b7 chin to chest \u00b7 squeeze at bottom \u00b7 slow return \u00b7 no momentum', targetKg:'8 plates \u00d7 4\u00d712', lastKg:'7 plates \u00d7 4\u00d712', tW:150, tR:15, tWkg:8, tRkg:12, restSec:60 },
       { id:'rotation', name:'Cable torso rotation', target:'30 lbs \u00d7 3\u00d715 ea', last:'26 lbs \u00d7 3\u00d715', cue:'Stand side-on \u00b7 arms extended \u00b7 rotate through thoracic spine \u00b7 controlled return', targetKg:'4 plates \u00d7 4\u00d715', lastKg:'3 plates \u00d7 4\u00d715', tW:30, tR:15, tWkg:4, tRkg:15, restSec:60 },
     ]
@@ -646,9 +648,10 @@ function restoreDraftIntoDOM() {
         rInput.disabled = true;
         var btn = document.querySelector('#set-' + exId + '-' + setNum + ' .set-log-btn');
         if (btn) {
-          btn.textContent = '\u2713';
+          btn.textContent = '\u2713 Edit';
           btn.classList.add('done');
-          btn.disabled = true;
+          btn.disabled = false;
+          btn.setAttribute('onclick', "editSet('" + exId + "'," + setNum + ")");
         }
       });
       var statusEl = document.getElementById('status-' + exId);
@@ -850,6 +853,7 @@ function renderExercises(sess, isKg) {
 
   s.exercises.forEach(function(ex, i) {
     var exDisplayName = (isKg && ex.nameKg) ? ex.nameKg : ex.name;
+    var exDisplayCue = (isKg && ex.cueKg) ? ex.cueKg : ex.cue;
     var fallbackTarget = isKg ? ex.targetKg : ex.target;
     var fallbackLast = isKg ? (ex.lastKg || '\u2014') : (ex.last || '\u2014');
     var fallbackW = isKg ? ex.tWkg : ex.tW;
@@ -882,7 +886,7 @@ function renderExercises(sess, isKg) {
         <div class="chevron" id="chev-${ex.id}">▼</div>
       </div>
       <div class="ex-body" id="body-${ex.id}">
-        <div class="cue-box">${ex.cue}</div>
+        <div class="cue-box">${exDisplayCue}</div>
         <div class="ex-ref-img-wrap accent-${s.color}"><img class="ex-ref-img" src="${getExImage(ex.id) || ''}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
         <button class="rest-timer-btn" id="timerbtn-${ex.id}" onclick="startRestTimer('${ex.id}', ${ex.restSec || 90})">⏱ Rest Timer \u2014 ${ex.restSec ? Math.floor(ex.restSec/60) + ':' + String(ex.restSec%60).padStart(2,'0') : '1:30'}</button>
         <div class="sets-hdr">
@@ -1087,6 +1091,15 @@ function logSet(id, setNum) {
   var rIsNum = r && !isNaN(parseInt(r));
   if (!wIsNum || !rIsNum) { alert('Enter weight and reps'); return; }
   var wNum = parseFloat(w);
+  var rNum = parseInt(r);
+
+  // Guard against logging a zeroed set (e.g. tapping Log without entering anything,
+  // where the field fell back to a non-numeric placeholder that happened to parse as 0) —
+  // this previously produced silent "0 kg x 0" entries that looked like a completed set.
+  if (wNum === 0 && rNum === 0) {
+    var confirmZero = confirm('Log this set as 0 weight, 0 reps? If you didn’t do this set, leave it unlogged instead.');
+    if (!confirmZero) return;
+  }
 
   // Warn if this weight doesn't match a known stack value for this exercise/gym
   var profile = getStackProfile(currentGym, id);
@@ -1110,12 +1123,15 @@ function logSet(id, setNum) {
   wInput.disabled = true;
   rInput.disabled = true;
   var btn = document.querySelector('#set-'+id+'-'+setNum+' .set-log-btn');
-  btn.textContent = '✓';
+  btn.textContent = '\u2713 Edit';
   btn.classList.add('done');
-  btn.disabled = true;
+  btn.disabled = false;
+  btn.setAttribute('onclick', "editSet('" + id + "'," + setNum + ")");
 
   if (!sessionData[id]) sessionData[id] = { sets: [] };
+  sessionData[id].sets = sessionData[id].sets.filter(function(s){ return s.set !== setNum; });
   sessionData[id].sets.push({ set: setNum, weight: wNum, reps: parseInt(r) });
+  sessionData[id].sets.sort(function(a,b){ return a.set - b.set; });
 
   // Update status
   var count = sessionData[id].sets.length;
@@ -1132,6 +1148,29 @@ function logSet(id, setNum) {
   showUndoToast(id, setNum);
 }
 
+function editSet(id, setNum) {
+  var wInput = document.getElementById('w-'+id+'-'+setNum);
+  var rInput = document.getElementById('r-'+id+'-'+setNum);
+  if (!wInput || !rInput) return;
+
+  wInput.disabled = false;
+  rInput.disabled = false;
+  wInput.classList.remove('logged');
+  rInput.classList.remove('logged');
+  wInput.classList.add('editing');
+  rInput.classList.add('editing');
+  wInput.focus();
+  wInput.select();
+
+  var btn = document.querySelector('#set-'+id+'-'+setNum+' .set-log-btn');
+  if (btn) {
+    btn.textContent = 'Save';
+    btn.classList.remove('done');
+    btn.classList.add('editing-btn');
+    btn.setAttribute('onclick', "logSet('" + id + "'," + setNum + ")");
+  }
+}
+
 function undoLogSet(id, setNum) {
   var wInput = document.getElementById('w-'+id+'-'+setNum);
   var rInput = document.getElementById('r-'+id+'-'+setNum);
@@ -1141,6 +1180,8 @@ function undoLogSet(id, setNum) {
   rInput.disabled = false;
   wInput.classList.remove('logged');
   rInput.classList.remove('logged');
+  wInput.classList.remove('editing');
+  rInput.classList.remove('editing');
   wInput.classList.add('suggested');
   rInput.classList.add('suggested');
   wInput.value = '';
@@ -1150,7 +1191,9 @@ function undoLogSet(id, setNum) {
   if (btn) {
     btn.textContent = 'Log';
     btn.classList.remove('done');
+    btn.classList.remove('editing-btn');
     btn.disabled = false;
+    btn.setAttribute('onclick', "logSet('" + id + "'," + setNum + ")");
   }
 
   if (sessionData[id] && sessionData[id].sets) {
@@ -1631,6 +1674,15 @@ function parseSetsFromLine(line) {
     if (overlap) continue;
     sets.push({ weight: parseFloat(m[1]), reps: parseInt(m[2]) });
   }
+  // Drop zeroed/placeholder entries like "0kg x0" — these aren't real logged sets
+  // (e.g. a note meaning "not done" or "skipped"), so importing them as 0x0 would
+  // falsely show the exercise as complete with a bogus zero-weight set.
+  var dropped = 0;
+  sets = sets.filter(function(s) {
+    if ((s.weight === 0 && s.reps === 0) || isNaN(s.weight) || isNaN(s.reps)) { dropped++; return false; }
+    return true;
+  });
+  if (dropped > 0) parseSetsFromLine.lastDropped = (parseSetsFromLine.lastDropped || 0) + dropped;
   return sets;
 }
 
@@ -1689,13 +1741,22 @@ function parseSessionText(text) {
   var data = {};
   var matchedCount = 0;
   var unmatchedLines = [];
+  var zeroedLines = [];
 
   lines.forEach(function(line) {
     var trimmed = line.trim();
     if (!trimmed) return;
     // Skip header-ish lines (contain the gym/session/date info, no digits with x/lbs pattern needed)
+    var hadDigitXPattern = /(?:^|[^a-z])\d+(?:\.\d+)?\s*(?:lbs?|kg|plate)?\s*[x×]\s*\d/i.test(trimmed);
     var setsFound = parseSetsFromLine(trimmed);
-    if (setsFound.length === 0) return;
+    if (setsFound.length === 0) {
+      // A line that looked like it had weight x reps data but every set parsed to 0x0
+      // (or non-numeric) was dropped as a placeholder/not-done entry, not a real set —
+      // surface it so the user knows this exercise wasn't actually imported, rather than
+      // silently storing nothing or silently faking a completed set.
+      if (hadDigitXPattern) zeroedLines.push(trimmed);
+      return;
+    }
 
     // Extract exercise name: text before the colon, or before first number if no colon
     var exNamePart = trimmed;
@@ -1751,7 +1812,7 @@ function parseSessionText(text) {
     data: data
   };
 
-  return { record: record, matchedCount: matchedCount, unmatchedLines: unmatchedLines };
+  return { record: record, matchedCount: matchedCount, unmatchedLines: unmatchedLines, zeroedLines: zeroedLines };
 }
 
 function isDuplicateRecord(record) {
@@ -1775,6 +1836,7 @@ function importSessions() {
   if (blocks.length === 0) blocks = [text];
 
   var imported = 0, skipped = 0, errors = [];
+  var allZeroedLines = [];
 
   blocks.forEach(function(block) {
     var result = parseSessionText(block);
@@ -1788,6 +1850,9 @@ function importSessions() {
     }
     sessionHistory.unshift(result.record);
     imported++;
+    if (result.zeroedLines && result.zeroedLines.length > 0) {
+      allZeroedLines = allZeroedLines.concat(result.zeroedLines);
+    }
   });
 
   if (sessionHistory.length > 100) sessionHistory = sessionHistory.slice(0,100);
@@ -1796,7 +1861,11 @@ function importSessions() {
   statusEl.style.display = 'block';
   if (imported > 0) {
     statusEl.className = 'import-status success';
-    statusEl.textContent = '\u2713 Imported ' + imported + ' session(s).' + (skipped > 0 ? ' Skipped ' + skipped + ' duplicate(s).' : '') + (errors.length > 0 ? ' ' + errors.length + ' block(s) had issues.' : '');
+    var msg = '\u2713 Imported ' + imported + ' session(s).' + (skipped > 0 ? ' Skipped ' + skipped + ' duplicate(s).' : '') + (errors.length > 0 ? ' ' + errors.length + ' block(s) had issues.' : '');
+    if (allZeroedLines.length > 0) {
+      msg += ' Skipped as not done (0\u00d70): ' + allZeroedLines.join('; ') + '.';
+    }
+    statusEl.textContent = msg;
     document.getElementById('import-textarea').value = '';
     renderRecent();
   } else {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gym Tracker">
@@ -239,6 +239,107 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--bg
 .home-btn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:14px;font-size:23.4px;font-weight:600;cursor:pointer;margin-top:8px}
 .copy-btn{width:100%;background:var(--legs);color:#fff;border:none;border-radius:10px;padding:14px;font-size:20px;font-weight:600;cursor:pointer;margin-top:16px}
 .copy-btn.copied{background:var(--gold)}
+
+/* ===== v3.3 FOLDABLE / SMALL-SCREEN LAYOUT ===== */
+/* Extra width (iPhone Duo outer/inner screens): use horizontal space instead of stacking */
+@media (min-width:460px){
+  .gym-grid-4{grid-template-columns:repeat(4,1fr)}
+  .gym-card{padding:12px 6px}
+  .ex-list{padding:10px 16px}
+  .ex-secondary-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+  .ex-secondary-info .ex-name-badge{flex-basis:100%}
+  .ex-secondary-info .ex-target,.ex-secondary-info .ex-last{margin-top:1px}
+  .ex-body.open{display:grid;grid-template-columns:1.4fr 1fr;column-gap:10px}
+  .ex-body.open > *{grid-column:1 / -1}
+  .ex-body.open > .cue-box{grid-column:1;margin-bottom:8px}
+  .ex-body.open > .ex-ref-img-wrap{grid-column:2;height:auto;min-height:70px;margin-bottom:8px}
+  .ex-body.open > .ex-ref-img-wrap .ex-ref-img{position:absolute;top:0;left:0}
+  .sets-hdr,.set-row{grid-template-columns:44px 1fr 1fr 96px}
+}
+/* Shorter screens: squeeze vertical spacing, borders and graphics */
+@media (max-height:760px){
+  .home-hero{min-height:0;padding:8px 16px}
+  .hero-bg,.hero-overlay{display:none}
+  .hdr{padding:6px 12px}
+  .section{padding:10px 12px}
+  .section-title{margin-bottom:6px}
+  .gym-card{padding:9px 8px}
+  .session-btn{padding:11px 6px}
+  .tab-btn{padding:9px 8px}
+  .recent-item{padding:8px 10px;margin-bottom:5px}
+  .session-hdr-bar{padding:3px 12px;min-height:20px}
+  .progress-bar-wrap{padding:5px 12px 4px}
+  .progress-bar-label{margin-top:2px}
+  .draft-banner{padding:6px 12px}
+  .ex-list{padding-top:6px;padding-bottom:6px}
+  .ex-card{margin-bottom:6px;border-radius:8px}
+  .warmup-card{margin-bottom:6px;border-width:1px}
+  .warmup-head{padding:7px 12px}
+  .ex-head{padding:7px 10px;gap:8px}
+  .ex-body{padding:8px 10px}
+  .ex-ref-img-wrap{height:60px;margin-bottom:6px;border-width:1px}
+  .cue-box{padding:7px 10px;margin-bottom:8px;border-width:1px;border-left-width:3px;line-height:1.4}
+  .rest-timer-btn{padding:9px;margin-bottom:8px}
+  .sets-hdr{margin-bottom:3px}
+  .set-row{margin-bottom:4px}
+  .set-input{padding:5px 6px}
+  .set-log-btn,.add-set-btn{padding:5px}
+  .comment-label{margin-top:6px;margin-bottom:3px}
+  .comment-box{padding:5px 8px}
+  .next-target{margin-top:6px;padding:5px 8px}
+  .finish-bar{padding:6px 12px}
+  .undo-toast{bottom:70px}
+  .complete-hero{padding:18px 16px}
+  .complete-icon{font-size:44px;margin-bottom:2px}
+  .hist-item,.hist-detail-card,.summary-card{padding:9px 12px;margin-bottom:6px}
+}
+/* Very short (e.g. landscape): drop the reference picture entirely */
+@media (max-height:520px){
+  .ex-ref-img-wrap{display:none}
+  .ex-body.open > .cue-box{grid-column:1 / -1}
+  .timer-ring-wrap{width:150px;height:150px;margin-bottom:12px}
+  .timer-display{font-size:32px}
+}
+
+/* ===== v3.4 ===== */
+/* Safe areas (Dynamic Island / home bar) and dynamic viewport height */
+.screen{min-height:100vh;min-height:100dvh}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.hdr{padding-top:calc(12px + env(safe-area-inset-top))}
+.home-hero{padding-top:calc(14px + env(safe-area-inset-top))}
+.finish-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+@media (max-height:760px){
+  .hdr{padding-top:calc(6px + env(safe-area-inset-top))}
+  .home-hero{padding-top:calc(8px + env(safe-area-inset-top))}
+  .finish-bar{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+}
+/* Comfortable tap targets even on compact layouts */
+.set-log-btn,.set-input,.add-set-btn{min-height:44px}
+/* Rest timer: compact bar pinned to the bottom (no full-screen overlay) */
+.timer-overlay{top:auto;left:0;right:0;bottom:0;background:#211F1A;border-top:2px solid var(--gold);flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.timer-ex-name{flex:1 1 100px;min-width:0;margin:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:2}
+.timer-ring-wrap{width:56px;height:56px;margin:0;flex:0 0 56px;order:1}
+.timer-ring-svg{width:56px;height:56px}
+.timer-ring-bg,.timer-ring-fg{stroke-width:14}
+.timer-display{font-size:15px}
+.timer-controls{margin:0;gap:6px;order:3}
+.timer-adj-btn{padding:8px 10px;font-size:13px;min-height:44px}
+.timer-skip-btn{margin:0;padding:10px 16px;font-size:14px;min-height:44px;order:4}
+.timer-close-btn{display:none}
+body.timer-on{padding-bottom:84px}
+body.timer-on .undo-toast{bottom:96px}
+/* Inner (wide) screen: exercise list on the left, open exercise on the right */
+.last-time{display:none}
+@media (min-width:640px){
+  .ex-list{display:grid;grid-template-columns:minmax(220px,300px) 1fr;grid-template-rows:repeat(14,min-content) 1fr;column-gap:14px;align-items:start;padding:12px 16px}
+  .ex-card{display:contents}
+  .ex-head{grid-column:1;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:6px}
+  .ex-card:has(.ex-body.open) .ex-head{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .warmup-card{grid-column:1}
+  .ex-body.open{grid-column:2;grid-row:1 / 16;position:sticky;top:8px;align-self:start;border:1px solid var(--border);border-radius:10px;max-height:calc(100dvh - 140px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .ex-list:not(:has(.ex-body.open))::after{content:'Select an exercise to start logging';grid-column:2;grid-row:1;align-self:start;color:var(--muted);padding:24px 12px;text-align:center}
+  .last-time{display:block;grid-column:1 / -1;font-size:15px;color:var(--muted);font-family:'Courier New',monospace;margin-bottom:8px}
+}
 </style>
 </head>
 <body>
@@ -246,7 +347,7 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--bg
 <!-- HOME SCREEN -->
 <div id="screen-home" class="screen active">
   <div class="home-hero" id="home-hero">
-    <div class="version-tag" id="version-tag">v3.1</div>
+    <div class="version-tag" id="version-tag">v3.4</div>
     <div class="home-logo">Gym Tracker</div>
     <div class="home-tagline">Push · Pull · Legs · Hypertrophy</div>
   </div>
@@ -578,7 +679,78 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
   document.getElementById('screen-'+id).classList.add('active');
   window.scrollTo(0,0);
+  if (id === 'session') acquireWakeLock(); else releaseWakeLock();
 }
+
+// ---- Keep the screen awake during a session (Screen Wake Lock API) ----
+var wakeLockSentinel = null;
+function acquireWakeLock() {
+  try {
+    if (!navigator.wakeLock || wakeLockSentinel) return;
+    navigator.wakeLock.request('screen').then(function(s) {
+      wakeLockSentinel = s;
+      s.addEventListener('release', function(){ wakeLockSentinel = null; });
+    }).catch(function(){});
+  } catch (e) {}
+}
+function releaseWakeLock() {
+  try {
+    if (wakeLockSentinel) { wakeLockSentinel.release(); wakeLockSentinel = null; }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', function() {
+  var sc = document.getElementById('screen-session');
+  if (document.visibilityState === 'visible' && sc && sc.classList.contains('active')) acquireWakeLock();
+});
+
+// ---- Wide (inner foldable) screen helpers ----
+function isWide() { return window.matchMedia && window.matchMedia('(min-width:640px)').matches; }
+function allExercisesDone() {
+  var sess = SESSIONS[currentSession];
+  if (!sess) return false;
+  return sess.exercises.every(function(ex) {
+    var c = document.getElementById('sets-'+ex.id);
+    var total = c ? c.children.length : 0;
+    var logged = sessionData[ex.id] && sessionData[ex.id].sets ? sessionData[ex.id].sets.length : 0;
+    return total > 0 && logged >= total;
+  });
+}
+function setExOpen(id, open) {
+  var body = document.getElementById('body-'+id);
+  var chev = document.getElementById('chev-'+id);
+  if (!body) return;
+  body.classList.toggle('open', open);
+  if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+  refreshCollapsedCompleteState(id);
+}
+function openFirstIncompleteOnWide() {
+  if (!isWide()) return;
+  var sess = SESSIONS[currentSession];
+  if (!sess || document.querySelector('.ex-body.open')) return;
+  var target = null;
+  for (var i = 0; i < sess.exercises.length; i++) {
+    var id = sess.exercises[i].id;
+    var c = document.getElementById('sets-'+id);
+    var total = c ? c.children.length : 0;
+    var logged = sessionData[id] && sessionData[id].sets ? sessionData[id].sets.length : 0;
+    if (!(total > 0 && logged >= total)) { target = id; break; }
+  }
+  if (target) { setExOpen(target, true); updateFinishBarVisibility(); }
+}
+window.addEventListener('resize', function() {
+  if (isWide()) {
+    var open = document.querySelectorAll('.ex-body.open');
+    for (var i = 1; i < open.length; i++) open[i].classList.remove('open');
+  }
+  updateFinishBarVisibility();
+});
+// Keep the field being typed in visible above the number pad
+document.addEventListener('focusin', function(e) {
+  var t = e.target;
+  if (t && t.matches && t.matches('.set-input, .comment-box')) {
+    setTimeout(function(){ try { t.scrollIntoView({block:'center', behavior:'smooth'}); } catch (err) {} }, 300);
+  }
+});
 
 function goHome() {
   showScreen('home');
@@ -615,6 +787,7 @@ function startSession(sess) {
   }
   checkAllExercisesComplete();
   showScreen('session');
+  openFirstIncompleteOnWide();
 }
 
 function discardDraftAndRestart() {
@@ -680,9 +853,11 @@ var STACK_PROFILES = {
     facepull: { type: 'stack', values: [6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82] },
     tricep:   { type: 'stack', values: [6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82] },
     lateral:  { type: 'stack', values: [6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82] },
-    hammer:   { type: 'stack', values: [6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82] },
+    // Hammer curl done with dumbbells at River Creek: 5 lb steps
+    hammer:   { type: 'stack', values: [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80] },
     rotation: { type: 'stack', values: [6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82] },
-    reardelt: { type: 'stack', values: [6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82] },
+    // Rear delt machine stack: 10-250 lbs in 15 lb steps (confirmed from photo)
+    reardelt: { type: 'stack', values: [10,25,40,55,70,85,100,115,130,145,160,175,190,205,220,235,250] },
     // Dumbbell rack: 5-80 lbs in 5 lb steps
     incline:  { type: 'stack', values: [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80] },
     skull:    { type: 'stack', values: [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80] },
@@ -889,6 +1064,7 @@ function renderExercises(sess, isKg) {
         <div class="cue-box">${exDisplayCue}</div>
         <div class="ex-ref-img-wrap accent-${s.color}"><img class="ex-ref-img" src="${getExImage(ex.id) || ''}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
         <button class="rest-timer-btn" id="timerbtn-${ex.id}" onclick="startRestTimer('${ex.id}', ${ex.restSec || 90})">⏱ Rest Timer \u2014 ${ex.restSec ? Math.floor(ex.restSec/60) + ':' + String(ex.restSec%60).padStart(2,'0') : '1:30'}</button>
+        <div class="last-time">Last time: ${last}</div>
         <div class="sets-hdr">
           <div class="sets-hdr-lbl" style="text-align:center">Set</div>
           <div class="sets-hdr-lbl" style="text-align:center">Weight</div>
@@ -950,6 +1126,7 @@ function startRestTimer(exId, restSec) {
   document.getElementById('timer-ex-name').textContent = exName;
 
   document.getElementById('timer-overlay').classList.add('show');
+  document.body.classList.add('timer-on');
   renderTimerTick();
 
   timerState.intervalId = setInterval(function() {
@@ -1024,6 +1201,7 @@ function playTimerSound() {
 function closeRestTimer() {
   clearInterval(timerState.intervalId);
   document.getElementById('timer-overlay').classList.remove('show');
+  document.body.classList.remove('timer-on');
 }
 
 function toggleWarmup() {
@@ -1036,6 +1214,12 @@ function toggleWarmup() {
 function toggleEx(id) {
   var body = document.getElementById('body-'+id);
   var chev = document.getElementById('chev-'+id);
+  if (isWide() && !body.classList.contains('open')) {
+    document.querySelectorAll('.ex-body.open').forEach(function(b) {
+      var otherId = b.id.replace('body-','');
+      if (otherId !== id) setExOpen(otherId, false);
+    });
+  }
   body.classList.toggle('open');
   chev.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
   refreshCollapsedCompleteState(id);
@@ -1284,7 +1468,8 @@ function updateProgressBar(doneCount, totalCount) {
 function updateFinishBarVisibility() {
   var anyOpen = document.querySelectorAll('.ex-body.open').length > 0;
   var bar = document.getElementById('finish-bar');
-  if (bar) bar.classList.toggle('visible', !anyOpen);
+  // Narrow screen: hide while an exercise is open. Wide screen: one is always open, so show once everything is done.
+  if (bar) bar.classList.toggle('visible', isWide() ? allExercisesDone() : !anyOpen);
 }
 
 function collapseAllExercisesAndScrollToFinish() {

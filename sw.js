@@ -1,4 +1,4 @@
-var CACHE_NAME = 'gym-tracker-v24';
+var CACHE_NAME = 'gym-tracker-v26';
 var FILES_TO_CACHE = [
   './index.html',
   './manifest.json',
